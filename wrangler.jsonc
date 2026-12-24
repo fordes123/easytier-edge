@@ -3,28 +3,64 @@
 	"name": "easytier-edge",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-07-21",
-	"compatibility_flags": ["nodejs_compat"],
-	"migrations": [
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"alias": {
+		"@easytier/runtime/adapter": "./src/config-adapter.ts"
+	},
+	"rules": [
 		{
-			"new_sqlite_classes": ["EasyTierServer"],
-			"tag": "v1"
+			"type": "CompiledWasm",
+			"globs": [
+				"**/*.wasm"
+			],
+			"fallthrough": true
 		}
 	],
+	"vars": {
+		"NETWORK_NAME": "edge",
+		"PRIVATE_MODE": false,
+		"RELAY_NETWORK_WHITELIST": "*",
+		"RELAY_ALL_PEER_RPC": false,
+		"DISABLE_RELAY_DATA": false,
+		"DISABLE_RELAY_KCP": false,
+		"DISABLE_RELAY_QUIC": false,
+		"ENABLE_RELAY_FOREIGN_NETWORK_KCP": false,
+		"ENABLE_RELAY_FOREIGN_NETWORK_QUIC": false,
+		"FOREIGN_RELAY_BPS_LIMIT": "18446744073709551615",
+		"INSTANCE_RECV_BPS_LIMIT": "18446744073709551615"
+	},
+	"secrets": {
+		"required": [
+			"NETWORK_SECRET"
+		]
+	},
 	"durable_objects": {
 		"bindings": [
 			{
-				"class_name": "EasyTierServer",
-				"name": "EASYTIER_SERVER"
+				"name": "EASYTIER_CORE",
+				"class_name": "EasyTierCoreObject"
 			}
 		]
 	},
-	"vars": {
-		"EASYTIER_HOSTNAME": "edge",
-		"MAX_FRAME_BYTES": "1048576"
-	},
-	"placement": {
-		"mode": "smart"
-	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"EasyTierServer"
+			]
+		},
+		{
+			"tag": "v2",
+			"deleted_classes": [
+				"EasyTierServer"
+			],
+			"new_sqlite_classes": [
+				"EasyTierCoreObject"
+			]
+		}
+	],
 	"observability": {
 		"enabled": true
 	},

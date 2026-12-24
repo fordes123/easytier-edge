@@ -10,9 +10,9 @@
 		"jsx": "react-jsx",
 
 		/* Specify what module code is generated. */
-		"module": "es2022",
+		"module": "esnext",
 		/* Specify how TypeScript looks up a file from a given module specifier. */
-		"moduleResolution": "node",
+		"moduleResolution": "bundler",
 		/* Enable importing .json files */
 		"resolveJsonModule": true,
 
@@ -36,7 +36,7 @@
 
 		/* Skip type checking all .d.ts files. */
 		"skipLibCheck": true,
-		"types": ["./worker-configuration.d.ts", "node", "vitest/globals"]
+		"types": ["./worker-configuration.d.ts", "node"]
 	},
-	"include": ["worker-configuration.d.ts", "src/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
+	"include": ["worker-configuration.d.ts", "src/**/*.ts"]
 }

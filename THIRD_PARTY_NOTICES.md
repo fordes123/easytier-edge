@@ -1,11 +1,9 @@
 # Third-party notices
 
-This project contains protocol definitions and a WebAssembly-portable adaptation
-of protocol logic from [EasyTier](https://github.com/EasyTier/EasyTier), revision
-`8428a89d2dabc94c97d370ec607c6ca142473626`, licensed under LGPL-3.0.
+This project builds and uses [EasyTier](https://github.com/EasyTier/EasyTier)
+revision `2d5d1c9ee8538dbed4e3111f4f19e73a279a7d3c`. The upstream JavaScript
+packages are licensed under Apache-2.0; the EasyTier core is distributed under
+the license in the upstream repository. See the corresponding source and
+license files in the upstream checkout for details.
 
-The WASM OSPF route-state and PeerCenter structure was informed by
-[`21paradox/easytier-ws-relay`](https://github.com/21paradox/easytier-ws-relay),
-revision `e36dc88bbbb0cb58cdfa351af8e688ee664f2da2`, licensed under MIT.
-
-See [LICENSE](./LICENSE) for this combined work's license.
+This project is licensed under LGPL-3.0; see [LICENSE](./LICENSE).

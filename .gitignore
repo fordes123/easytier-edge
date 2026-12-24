@@ -3,17 +3,3 @@ dist/
 .dev.vars
 .wrangler/
 .tools/
-.tmp/
-wasm/target/
-src/wasm/pkg/*
-!src/wasm/pkg/.gitkeep
-!src/wasm/pkg/easytier_edge_wasm.d.ts
-/.idea/codeStyles/codeStyleConfig.xml
-/.idea/codeStyles/Project.xml
-/.idea/.gitignore
-/.idea/easytier-edge.iml
-/.idea/git_toolbox_prj.xml
-/.idea/GitCommitMessageStorage.xml
-/.idea/misc.xml
-/.idea/modules.xml
-/.idea/vcs.xml
