@@ -8,21 +8,21 @@ import type {
 	RuntimeAdapter
 } from '../EasyTier/easytier-js/runtime/dist/adapter.js';
 
-const booleanFlags = [
-	'private_mode',
-	'relay_all_peer_rpc',
-	'disable_relay_data',
-	'disable_relay_kcp',
-	'disable_relay_quic',
-	'enable_relay_foreign_network_kcp',
-	'enable_relay_foreign_network_quic'
-] as const;
+const BOOLEAN_VARS = [
+	'PRIVATE_MODE',
+	'RELAY_ALL_PEER_RPC',
+	'DISABLE_RELAY_DATA',
+	'DISABLE_RELAY_KCP',
+	'DISABLE_RELAY_QUIC',
+	'ENABLE_RELAY_FOREIGN_NETWORK_KCP',
+	'ENABLE_RELAY_FOREIGN_NETWORK_QUIC'
+];
 
-const stringFlags = [
-	'relay_network_whitelist',
-	'foreign_relay_bps_limit',
-	'instance_recv_bps_limit'
-] as const;
+const STRING_VARS = [
+	'RELAY_NETWORK_WHITELIST',
+	'FOREIGN_RELAY_BPS_LIMIT',
+	'INSTANCE_RECV_BPS_LIMIT'
+];
 
 const states = [
 	'created',
@@ -36,29 +36,18 @@ function encodeConfig(config: CreateRuntimeOptions['config']): string {
 	const settings = env as typeof env &
 		Partial<Record<string, string | boolean>>;
 
-	const lines = [
-		encodeRuntimeConfig(config),
-		'disable_kcp_input = true',
-		'disable_quic_input = true'
-	];
+	const lines = [encodeRuntimeConfig(config)];
 
-	for (const flag of booleanFlags) {
-		const value = settings[flag.toUpperCase()];
-		if (value === undefined) continue;
-
-		const literal =
-			value === 'true' || value === 'false'
-				? value
-				: JSON.stringify(value);
-
-		lines.push(`${flag} = ${literal}`);
+	if (typeof settings.HOSTNAME === 'string') {
+		lines.unshift(`hostname = ${JSON.stringify(settings.HOSTNAME)}`);
 	}
 
-	for (const flag of stringFlags) {
-		const value = settings[flag.toUpperCase()];
+	for (const name of [...BOOLEAN_VARS, ...STRING_VARS]) {
+		const value = settings[name]?.toString();
 		if (value === undefined) continue;
 
-		lines.push(`${flag} = ${JSON.stringify(String(value))}`);
+		const isBoolean = BOOLEAN_VARS.includes(name) && (value === 'true' || value === 'false');
+		lines.push(`${name.toLowerCase()} = ${isBoolean ? value : JSON.stringify(value)}`);
 	}
 
 	if (settings.LOCAL_PRIVATE_KEY) {
